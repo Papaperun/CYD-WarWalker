@@ -1,0 +1,24 @@
+Project Retrospective: Vacation Lab Build & Field Notes
+A week-long hardware and signal-recon project built around a dungeon-crawler theme. The goal was to build a self-contained war-walking device (WiFi, BLE, TFT display, touch interface, and SD card logging) while keeping local infrastructure off public mapping databases and maintaining privacy.
+
+1. SPI Bus Overload & Hardware Lessons
+The SPI Bottleneck: Attempting to run a display, touch controller, SD card module, and additional peripherals simultaneously on a single SPI bus turned into a major engineering hurdle.
+
+Troubleshooting: Spent over 6 hours debugging bus contention, CS (chip select) lines, and timing issues before pivoting strategies.
+
+The ICS Pivot: Solved the hardware conflict by introducing a multiplexer—applying real-world Industrial Control Systems (ICS) signal-routing principles to handle peripheral traffic cleanly.
+
+2. RF & Reconnaissance Findings
+WiFi Scanning Dynamics: The scanner functions by setting the WiFi radio into promiscuous/accept-all mode across the 802.11 spectrum, cycling rapidly through channels 1–11 (or 14) like channel-hopping on an old television.
+
+BLE MAC Identifiers & Tracking: While modern BLE privacy features randomize dynamic MAC addresses, the initial bytes (OUI / vendor identifiers) remain structural anchors.
+
+This persistent structure explains how specific hardware—like Apple Sprites, FLOCK license-plate readers, or Bluetooth-enabled credit card skimmers—can be targeted and identified during passive sweeps.
+
+3. Data Ingestion & Operational Privacy
+Ingesting Raw Payload: The backend Python server ingests raw packet captures. While manual drop/dump scenarios in the wild are rare, the threat vector is non-zero and requires validation.
+
+Privacy Controls (Hash + Salt): Because local sweeps harvest neighboring SSIDs, raw network names are hashed with a unique salt before rendering in the Web UI to prevent inadvertent exposure of local neighborhood data.
+
+Key Takeaways & Moving Forward
+Building custom hardware always exposes the gap between schematic design and operational reality. Dealing with bus contention and radio behavior under real-world constraints made for an intense build, but the practical lessons in hardware orchestration and privacy-first signal logging make it well worth continuing. On to the next iteration.
